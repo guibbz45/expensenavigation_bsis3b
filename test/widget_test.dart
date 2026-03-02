@@ -15,7 +15,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
 
     // home page shows start button
-    expect(find.text('expensetracker'), findsOneWidget);
+    expect(find.text('EXPENSETRACKER'), findsOneWidget);
     expect(find.text('Start'), findsOneWidget);
 
     // navigate to expenses
@@ -40,7 +40,7 @@ void main() {
 
     // new item exists
     expect(find.text('Lunch'), findsOneWidget);
-    expect(find.text(r'$12.50'), findsOneWidget);
+    expect(find.text('₱12.50'), findsOneWidget);
 
     // edit the first item
     await tester.tap(find.text('Coffee'));
@@ -53,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Tea'), findsOneWidget);
-    expect(find.text(r'$4.00'), findsOneWidget);
+    expect(find.text('₱4.00'), findsOneWidget);
     expect(find.text('Coffee'), findsNothing);
   });
 }

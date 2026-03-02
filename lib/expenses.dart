@@ -23,9 +23,9 @@ class ExpenseListScreen extends StatefulWidget {
 
 class _ExpenseListScreenState extends State<ExpenseListScreen> {
   final List<Expense> _expenses = [
-    Expense(title: 'Coffee', amount: 3.50),
-    Expense(title: 'Books', amount: 24.99),
-    Expense(title: 'Groceries', amount: 76.20),
+    Expense(title: 'Kape', amount: 3.50),
+    Expense(title: 'Niggas', amount: 24.99),
+    Expense(title: 'Hoes', amount: 76.20),
   ];
 
   Future<void> _openAdd({Expense? existing, int? index}) async {
@@ -52,23 +52,70 @@ class _ExpenseListScreenState extends State<ExpenseListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Expenses')),
+      appBar: AppBar(
+        title: const Text('Expenses'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            tooltip: 'Add Expense',
+            onPressed: () => _openAdd(),
+          ),
+        ],
+      ),
       body: ListView.separated(
+        padding: const EdgeInsets.all(8.0),
         itemCount: _expenses.length,
-        separatorBuilder: (_, __) => const Divider(height: 1),
+        separatorBuilder: (_, __) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
           final expense = _expenses[index];
-          return ListTile(
-            title: Text(expense.title),
-            subtitle: Text('\$${expense.amount.toStringAsFixed(2)}'),
-            onTap: () => _openAdd(existing: expense, index: index),
+          return Card(
+            elevation: 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _openAdd(existing: expense, index: index),
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Row(
+                  children: [
+                    // placeholder for an image
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade300,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.image, color: Colors.grey),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            expense.title,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '₱${expense.amount.toStringAsFixed(2)}',
+                            style: const TextStyle(color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           );
         },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _openAdd(),
-        tooltip: 'Add Expense',
-        child: const Icon(Icons.add),
       ),
     );
   }
@@ -124,6 +171,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   Widget build(BuildContext context) {
     final isEditing = widget.expense != null;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(title: Text(isEditing ? 'Edit Expense' : 'Add Expense')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

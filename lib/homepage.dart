@@ -14,7 +14,12 @@ class HomePage extends StatelessWidget {
           children: [
             const Text(
               'EXPENSETRACKER',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 2.0,
+                color: Colors.lightBlue,
+              ),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
@@ -26,6 +31,14 @@ class HomePage extends StatelessWidget {
                   ),
                 );
               },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.lightBlue,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 12,
+                ),
+              ),
               child: const Text('Start'),
             ),
           ],
