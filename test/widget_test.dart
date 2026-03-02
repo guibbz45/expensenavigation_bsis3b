@@ -23,9 +23,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // initial dummy items are now visible
-    expect(find.text('Coffee'), findsOneWidget);
-    expect(find.text('Books'), findsOneWidget);
-    expect(find.text('Groceries'), findsOneWidget);
+    expect(find.text('Kape'), findsOneWidget);
+    expect(find.text('Niggas'), findsOneWidget);
+    expect(find.text('Hoes'), findsOneWidget);
 
     // tap add button
     await tester.tap(find.byTooltip('Add Expense'));
@@ -42,8 +42,8 @@ void main() {
     expect(find.text('Lunch'), findsOneWidget);
     expect(find.text('₱12.50'), findsOneWidget);
 
-    // edit the first item
-    await tester.tap(find.text('Coffee'));
+    // edit the first item (initially 'Kape')
+    await tester.tap(find.text('Kape'));
     await tester.pumpAndSettle();
 
     expect(find.text('Edit Expense'), findsOneWidget);
@@ -54,6 +54,23 @@ void main() {
 
     expect(find.text('Tea'), findsOneWidget);
     expect(find.text('₱4.00'), findsOneWidget);
-    expect(find.text('Coffee'), findsNothing);
+    expect(find.text('Kape'), findsNothing);
+  });
+
+  testWidgets('delete expense using button', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+
+    // verify initial items
+    expect(find.text('Kape'), findsOneWidget);
+
+    // tap delete icon on first list tile
+    await tester.tap(find.byTooltip('Delete').first);
+    await tester.pumpAndSettle();
+
+    // kape should be gone and snackbar shown
+    expect(find.text('Kape'), findsNothing);
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }
